@@ -14,3 +14,5 @@ gem "rubocop-rails-omakase", require: false
 # gem "debug", ">= 1.0.0"
 
 gem "httparty"
+
+gem "multipart-post"

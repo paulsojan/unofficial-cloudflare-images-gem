@@ -15,7 +15,6 @@ module UnofficialCloudflareImagesGem
         }, status: response.code
       end
     rescue StandardError => e
-      Rails.logger.error("Cloudflare upload error: #{e.message}")
       render json: { error: e.message }, status: :internal_server_error
     end
 

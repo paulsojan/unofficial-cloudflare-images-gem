@@ -16,8 +16,16 @@ module ActiveStorage
       @config = config
     end
 
+    def upload(key, io, checksum: nil, content_type: nil, disposition: nil, filename: nil, custom_metadata: {}, **)
+      instrument :upload, key: key do
+        blob = ActiveStorage::Blob.find_by_key(key)
+        service = UnofficialCloudflareImagesGem::CloudflareImageUploaderService.new(io, blob)
+        service.upload
+      end
+    end
+
     def url_for_direct_upload(key, **options)
-      puts "Direct upload is not supported for Cloudflare Images service"
+      Rails.logger.warn("Direct upload is not supported for Cloudflare Images service")
     end
 
     def url(key, filename: nil, content_type: "", **options)
@@ -38,11 +46,11 @@ module ActiveStorage
     end
 
     def download_chunk(key, range)
-      puts "Chunk download is not implemented for Cloudflare Images service"
+      raise NotImplementedError, "Chunk download is not implemented for Cloudflare Images service"
     end
 
     def delete_prefixed(prefix)
-      puts "Prefix deletion is not supported for Cloudflare Images service"
+      raise NotImplementedError, "Prefix deletion is not supported for Cloudflare Images service"
     end
 
     def delete(key)
@@ -60,21 +68,22 @@ module ActiveStorage
     private
 
       def cloudflare_image_file(key)
-        url = url(key)
-        uri = URI.parse(url)
+        image_url = url(key)
 
-        response = Net::HTTP.get_response(uri)
+        response = HTTParty.get(image_url, stream_body: false)
+
+        unless response.success?
+          raise "Failed to download Cloudflare image (#{response.code})"
+        end
+
         response.body
       end
 
       def stream_file(key)
-        url = url(key)
-        uri = URI.parse(url)
+        image_url = url(key)
 
-        Net::HTTP.get_response(uri) do |response|
-          response.read_body do |chunk|
-            yield chunk
-          end
+        HTTParty.get(image_url, stream_body: true) do |fragment|
+          yield fragment
         end
       end
   end

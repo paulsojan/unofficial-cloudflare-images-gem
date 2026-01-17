@@ -2,6 +2,7 @@ PATH
   remote: .
   specs:
     unofficial_cloudflare_images_gem (0.1.1)
+      multipart-post
       rails (>= 7.2.2.2)
 
 GEM
@@ -125,6 +126,7 @@ GEM
       prism (~> 1.5)
     multi_xml (0.8.1)
       bigdecimal (>= 3.1, < 5)
+    multipart-post (2.4.1)
     net-imap (0.6.2)
       date
       net-protocol
@@ -275,6 +277,7 @@ PLATFORMS
 
 DEPENDENCIES
   httparty
+  multipart-post
   propshaft
   puma
   rubocop-rails-omakase

@@ -1,9 +1,9 @@
 module UnofficialCloudflareImagesGem
-  class DestroyCloudflareImageService
+  class CloudflareImageDestroyService
+    class CloudflareDeleteError < StandardError; end
+
     include HTTParty
     base_uri "https://api.cloudflare.com/client/v4"
-
-    class CloudflareDeleteError < StandardError; end
 
     attr_reader :blob
 
@@ -26,7 +26,7 @@ module UnofficialCloudflareImagesGem
 
     def destroy_image
       account_id = Rails.application.credentials.dig(:cloudflare_image, :account_id)
-      token      = Rails.application.credentials.dig(:cloudflare_image, :token)
+      token = Rails.application.credentials.dig(:cloudflare_image, :token)
       image_id   = blob["metadata"]["id"]
 
       self.class.delete(
