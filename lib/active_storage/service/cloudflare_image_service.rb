@@ -10,14 +10,14 @@ class DownloaderExtension < ::ActiveStorage::Downloader
 end
 
 module ActiveStorage
-  class Service::CloudFlareImageService < Service
+  class Service::CloudflareImageService < Service
     def initialize(**config)
       super
       @config = config
     end
 
     def url_for_direct_upload(key, **options)
-      raise NotImplementedError, "Direct upload is not supported for Cloudflare Images service"
+      puts "Direct upload is not supported for Cloudflare Images service"
     end
 
     def url(key, filename: nil, content_type: "", **options)
@@ -38,19 +38,19 @@ module ActiveStorage
     end
 
     def download_chunk(key, range)
-      raise NotImplementedError, "Chunk download is not implemented for Cloudflare Images service"
+      puts "Chunk download is not implemented for Cloudflare Images service"
     end
 
     def delete_prefixed(prefix)
-      raise NotImplementedError, "Prefix deletion is not supported for Cloudflare Images service"
+      puts "Prefix deletion is not supported for Cloudflare Images service"
     end
 
     def delete(key)
       blob = ActiveStorage::Blob.find_by_key(key)
 
-      return unless blob
+      nil unless blob
 
-      #create delete service
+      UnofficialCloudflareImagesGem::DestroyCloudflareImageJob.perform_later(blob.as_json)
     end
 
     def open(*args, **options, &block)
@@ -58,19 +58,6 @@ module ActiveStorage
     end
 
     private
-
-      def delete_image_from_cloudflare(blob)
-        account_id = Rails.application.secrets.cloudflare_image_account_id
-        token = Rails.application.secrets.cloudflare_image_token_id
-        image_id = blob.metadata["id"]
-        url = URI.parse("https://api.cloudflare.com/client/v4/accounts/#{account_id}/images/v1/#{image_id}")
-
-        request = Net::HTTP::Delete.new(url)
-        request["Authorization"] = "Bearer #{token}"
-        request["Content-Type"] = "application/json"
-
-        Net::HTTP.start(url.hostname, url.port, use_ssl: true) { |http| http.request(request) }
-      end
 
       def cloudflare_image_file(key)
         url = url(key)
