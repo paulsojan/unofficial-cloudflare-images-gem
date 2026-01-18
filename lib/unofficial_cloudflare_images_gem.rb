@@ -1,0 +1,6 @@
+require "unofficial_cloudflare_images_gem/version"
+require "unofficial_cloudflare_images_gem/engine"
+require "unofficial_cloudflare_images_gem/railtie"
+
+module UnofficialCloudflareImagesGem
+end
