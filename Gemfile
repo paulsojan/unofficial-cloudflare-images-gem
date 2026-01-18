@@ -18,3 +18,8 @@ gem "rubocop-rails-omakase", require: false
 gem "httparty"
 
 gem "multipart-post"
+
+group :test do
+  # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
+  gem "mocha", require: false
+end
