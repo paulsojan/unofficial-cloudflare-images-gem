@@ -11,7 +11,7 @@ How to use my plugin.
 Add this line to your application's Gemfile:
 
 ```ruby
-gem "unofficial_cloudflare_images_gem"
+gem "unofficial_cloudflare_images"
 ```
 
 And then execute:

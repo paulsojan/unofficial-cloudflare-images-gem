@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-# Specify your gem's dependencies in unofficial_cloudflare_images_gem.gemspec.
+# Specify your gem's dependencies in unofficial_cloudflare_images.gemspec.
 gemspec
 
 gem "puma"
