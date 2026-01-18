@@ -1,6 +1,6 @@
 # Unofficial Cloudflare Images Gem
 
-[![Gem Version](https://badge.fury.io/rb/unofficial-cloudflare-images.svg)](https://badge.fury.io/rb/unofficial-cloudflare-images)
+[![Gem Version](https://img.shields.io/gem/v/unofficial-cloudflare-images.svg)](https://rubygems.org/gems/unofficial-cloudflare-images)
 
 Unofficial gem to integrate Cloudflare Images with Rails Active Storage.
 It behaves like a normal Active Storage service but stores files in Cloudflare Images and serves them via Cloudflare’s optimized CDN.
