@@ -19,7 +19,7 @@ module ActiveStorage
     def upload(key, io, checksum: nil, content_type: nil, disposition: nil, filename: nil, custom_metadata: {}, **)
       instrument :upload, key: key do
         blob = ActiveStorage::Blob.find_by_key(key)
-        service = UnofficialCloudflareImagesGem::CloudflareImageUploaderService.new(io, blob)
+        service = UnofficialCloudflareImages::CloudflareImageUploaderService.new(io, blob)
         service.upload
       end
     end
@@ -58,7 +58,7 @@ module ActiveStorage
 
       nil unless blob
 
-      UnofficialCloudflareImagesGem::DestroyCloudflareImageJob.perform_later(blob.as_json)
+      UnofficialCloudflareImages::DestroyCloudflareImageJob.perform_later(blob.as_json)
     end
 
     def open(*args, **options, &block)

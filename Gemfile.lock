@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    unofficial_cloudflare_images_gem (0.1.1)
+    unofficial-cloudflare-images (0.1.1)
       multipart-post
       rails (>= 7.2.2.2)
 
@@ -294,7 +294,7 @@ DEPENDENCIES
   puma
   rubocop-rails-omakase
   sqlite3
-  unofficial_cloudflare_images_gem!
+  unofficial-cloudflare-images!
 
 BUNDLED WITH
    2.5.21
